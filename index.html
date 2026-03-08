@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTCUSDT Dual Signal Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>BTCUSDT Dual Signal Dashboard</h1>
+    <div class="sub">Fast read mode for live trading: bold direction, confidence bar, compact reasons, Binance price flow, and a Polymarket RTDS Chainlink BTC reference price.</div>
+
+    <div class="hero">
+      <div class="panel signal" id="microPanel">
+        <div>
+          <div class="signal-header">Micro Signal · 5–10 sec</div>
+          <div class="signal-word" id="microWord">WAIT</div>
+          <div class="signal-sub" id="microSub">Collecting trade and order-book data…</div>
+          <div class="conf-badge" id="microBadge">0%</div>
+          <div class="conf-bar-wrap">
+            <div class="conf-head"><span>Confidence</span><span id="microConf">0%</span></div>
+            <div class="conf-bar"><div class="conf-fill" id="microFill"></div></div>
+          </div>
+          <div class="reasons" id="microReasons"></div>
+        </div>
+      </div>
+
+      <div class="panel signal" id="minutePanel">
+        <div>
+          <div class="signal-header">Short Signal · ~1 minute</div>
+          <div class="signal-word" id="minuteWord">WAIT</div>
+          <div class="signal-sub" id="minuteSub">Waiting for enough micro-bars to build a 1 minute bias…</div>
+          <div class="conf-badge" id="minuteBadge">0%</div>
+          <div class="conf-bar-wrap">
+            <div class="conf-head"><span>Confidence</span><span id="minuteConf">0%</span></div>
+            <div class="conf-bar"><div class="conf-fill" id="minuteFill"></div></div>
+          </div>
+          <div class="reasons" id="minuteReasons"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="metric"><div class="label">Last Price</div><div class="value" id="lastPrice"></div><div class="small">BTCUSDT spot last trade</div></div>
+      <div class="metric"><div class="label">Chainlink BTC Price</div><div class="value" id="chainlinkPrice"></div><div class="small" id="chainlinkMeta">Polymarket RTDS reference only</div></div>
+      <div class="metric"><div class="label">Micro Momentum</div><div class="value" id="momentumVal"></div><div class="small">5s avg - 20s avg</div></div>
+      <div class="metric"><div class="label">RSI</div><div class="value" id="rsiVal"></div><div class="small">Micro-bar RSI</div></div>
+      <div class="metric"><div class="label">EMA Spread</div><div class="value" id="emaVal"></div><div class="small">EMA9 - EMA21</div></div>
+      <div class="metric"><div class="label">VWAP Bias</div><div class="value" id="vwapVal"></div><div class="small">Last - VWAP</div></div>
+      <div class="metric"><div class="label">Buy Pressure</div><div class="value" id="pressureVal"></div><div class="small">Buy vol - sell vol</div></div>
+      <div class="metric"><div class="label">Book Imbalance</div><div class="value" id="obiVal"></div><div class="small">Top book bid vs ask</div></div>
+      <div class="metric"><div class="label">Spread</div><div class="value" id="spreadVal"></div><div class="small">Best ask - best bid</div></div>
+    </div>
+
+    <div class="charts">
+      <div class="panel">
+        <div class="label">Price</div>
+        <canvas id="priceChart"></canvas>
+      </div>
+      <div class="panel">
+        <div class="label">Micro Confidence</div>
+        <canvas id="scoreChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel note">
+      Chainlink BTC price is displayed as a reference only and is not used in the decision logic. The two trading models still only use Binance trade and order-book data.
+    </div>
+
+    <div class="disclaimer">
+      For educational purposes only. Not financial advice. Any gains or losses from trading are your own responsibility. We are not liable.
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/bar.js"></script>
+  <script src="js/indicators.js"></script>
+  <script src="js/signals.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
